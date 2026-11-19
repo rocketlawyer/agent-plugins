@@ -5,6 +5,7 @@
   "description": "Send a written legal question to a licensed Rocket Lawyer attorney, book, reschedule or cancel a live phone consult, and track your questions and consults.",
   "author": { "name": "Rocket Lawyer", "url": "https://www.rocketlawyer.com" },
   "homepage": "https://www.rocketlawyer.com",
+  "license": "PROPRIETARY",
   "keywords": ["legal", "attorney", "lawyer", "consult", "rocket-lawyer"],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://www.rocketlawyer.com/rocket-lawyer-mcp",
