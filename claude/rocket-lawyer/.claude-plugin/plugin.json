@@ -1,0 +1,14 @@
+{
+  "name": "rocket-lawyer",
+  "displayName": "Rocket Lawyer",
+  "version": "1.0.0",
+  "description": "Send a written legal question to a licensed Rocket Lawyer attorney, book, reschedule or cancel a live phone consult, and track your questions and consults.",
+  "author": { "name": "Rocket Lawyer", "url": "https://www.rocketlawyer.com" },
+  "homepage": "https://www.rocketlawyer.com",
+  "keywords": ["legal", "attorney", "lawyer", "consult", "rocket-lawyer"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://www.rocketlawyer.com/rocket-lawyer-mcp",
+  "supportUrl": "https://www.rocketlawyer.com/contact-us",
+  "privacyPolicyUrl": "https://www.rocketlawyer.com/privacy",
+  "termsOfServiceUrl": "https://www.rocketlawyer.com/general-terms-of-service"
+}
