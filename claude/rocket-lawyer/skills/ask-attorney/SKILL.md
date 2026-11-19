@@ -29,11 +29,13 @@ The user's explicit instructions take priority over this skill, for example on w
 
 ## Membership and checkout
 
+A written question to an attorney is a service the user's Rocket Lawyer membership has to include. The tools call it an entitlement (`Q_AND_A_CREATION`). `ask_an_attorney` sends the question only when the account includes it; otherwise it saves the question unsent and returns its `questionId`. `check_entitlement` says whether the account includes the service now and, if not, how the user can get it.
+
 Call `check_entitlement` only with a `questionId` a tool returned in this conversation: from the `ask_an_attorney` not-entitled result, `get_all_questions` or `get_question`.
 
-- `isEntitled` true: submit.
-- `freeEntitlementsAvailable` true: show `displayMessage`, which offers the free entitlements and asks, and wait for the user's yes. Only then call `claim_free_entitlements`. Claiming sends nothing: submit afterwards. If the user declines, or `freeEntitlementsAdded` is false, link `checkoutUrl` on the text "complete your purchase", and submit only after the user says checkout is done.
-- Otherwise: show `displayMessage` and link `checkoutUrl` on the text "complete your purchase". Submit only after the user says checkout is done. Calls before that return the same result.
+- `isEntitled` true: the account includes the service. Submit.
+- `isEntitled` false and `freeEntitlementsAvailable` false: show `displayMessage` and link `checkoutUrl` on the text "complete your purchase", where the user adds the service on rocketlawyer.com. Submit only after the user says checkout is done. Calls before that return the same result.
+- Some accounts can claim free entitlements, and only when `check_entitlement` returns `freeEntitlementsAvailable` true. Don't mention them otherwise. When it's true, `displayMessage` offers them: wait for the user's yes, then call `claim_free_entitlements`. Claiming adds them to the account but doesn't send the question: call `ask_an_attorney` with the `questionId` afterwards. If the user declines, give `checkoutUrl` as above. If `freeEntitlementsAdded` is false, pass on its `displayMessage` and call `check_entitlement` again.
 - No tool returns prices: never state a price, plan or discount.
 
 ## Not entitled
@@ -52,6 +54,6 @@ A question with status `unsubmitted` was saved but never sent. Confirm with the 
 
 ## Errors
 
-If a tool reports an error, tell the user in plain words what happened and what the tool says can fix it. Never show model-facing text or internal codes such as `Q_AND_A_CREATION` or `LAWYER_CONSULT`. Don't repeat a call the tool says won't work with the same values.
+If a tool reports an error, tell the user in plain words what happened and what the tool says can fix it. Don't repeat a call the tool says won't work with the same values.
 
 After a server error from `ask_an_attorney`, it's unknown whether the question was sent. Check `get_all_questions` before any retry.

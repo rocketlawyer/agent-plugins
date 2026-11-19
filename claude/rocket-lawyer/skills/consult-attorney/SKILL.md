@@ -36,11 +36,13 @@ A consult with status `created` is a draft that was never booked. Confirm its de
 
 ## Membership and checkout
 
+A live consult is a service the user's Rocket Lawyer membership has to include. The tools call it an entitlement (`LAWYER_CONSULT`). `create_consult` only saves a draft, and `submit_consult` books it only when the account includes the service. `check_entitlement` says whether the account includes it now and, if not, how the user can get it.
+
 Call `check_entitlement` only with a `consultId` a tool returned in this conversation: from `create_consult`, `get_all_consults` or `get_consult`.
 
-- `isEntitled` true: submit.
-- `freeEntitlementsAvailable` true: show `displayMessage`, which offers the free entitlements and asks, and wait for the user's yes. Only then call `claim_free_entitlements`. Claiming sends nothing: submit afterwards. If the user declines, or `freeEntitlementsAdded` is false, link `checkoutUrl` on the text "complete your purchase", and submit only after the user says checkout is done.
-- Otherwise: show `displayMessage` and link `checkoutUrl` on the text "complete your purchase". Submit only after the user says checkout is done. Calls before that return the same result.
+- `isEntitled` true: the account includes the service. Submit.
+- `isEntitled` false and `freeEntitlementsAvailable` false: show `displayMessage` and link `checkoutUrl` on the text "complete your purchase", where the user adds the service on rocketlawyer.com. Submit only after the user says checkout is done. Calls before that return the same result.
+- Some accounts can claim free entitlements, and only when `check_entitlement` returns `freeEntitlementsAvailable` true. Don't mention them otherwise. When it's true, `displayMessage` offers them: wait for the user's yes, then call `claim_free_entitlements`. Claiming adds them to the account but doesn't book the consult: call `submit_consult` with the `consultId` afterwards. If the user declines, give `checkoutUrl` as above. If `freeEntitlementsAdded` is false, pass on its `displayMessage` and call `check_entitlement` again.
 - No tool returns prices: never state a price, plan or discount.
 
 ## Change a booked consult
@@ -71,4 +73,4 @@ After a server error from `reschedule_consult` or `cancel_consult`, call `get_co
 
 ## Errors
 
-If a tool reports an error, tell the user in plain words what happened and what the tool says can fix it. Never show model-facing text or internal codes such as `Q_AND_A_CREATION` or `LAWYER_CONSULT`. Don't repeat a call the tool says won't work with the same values.
+If a tool reports an error, tell the user in plain words what happened and what the tool says can fix it. Don't repeat a call the tool says won't work with the same values.

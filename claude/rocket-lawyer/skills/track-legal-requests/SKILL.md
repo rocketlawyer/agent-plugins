@@ -36,4 +36,4 @@ Use this skill to show the user their own questions and consults.
 
 ## Errors
 
-If a tool reports an error, tell the user in plain words what happened and what the tool says can fix it. Never show model-facing text or internal codes.
+If a tool reports an error, tell the user in plain words what happened and what the tool says can fix it.
