@@ -7,8 +7,6 @@ description: Send a written legal question, or a follow-up on an answered questi
 
 Use this skill to send the user's legal question to a Rocket Lawyer attorney, who answers in writing. The attorney writes the answer: don't answer the legal question yourself or predict what the attorney will say.
 
-A Legal Advice Session (a paid session) is a separate service. Don't use `ask_an_attorney` for it.
-
 The user's explicit instructions take priority over this skill, for example on wording or on what to include. One step is never skipped: the user sees the final text and says yes before anything is sent.
 
 ## New question
@@ -31,7 +29,7 @@ The user's explicit instructions take priority over this skill, for example on w
 
 ## Membership and checkout
 
-Call `check_entitlement` only with an ID a tool returned in this conversation: a `questionId` from the `ask_an_attorney` not-entitled result, `get_all_questions` or `get_question`, or a `consultId` from `create_consult`, `get_all_consults` or `get_consult`.
+Call `check_entitlement` only with a `questionId` a tool returned in this conversation: from the `ask_an_attorney` not-entitled result, `get_all_questions` or `get_question`.
 
 - `isEntitled` true: submit.
 - `freeEntitlementsAvailable` true: show `displayMessage`, which offers the free entitlements and asks, and wait for the user's yes. Only then call `claim_free_entitlements`. Claiming sends nothing: submit afterwards. If the user declines, or `freeEntitlementsAdded` is false, link `checkoutUrl` on the text "complete your purchase", and submit only after the user says checkout is done.

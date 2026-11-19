@@ -5,7 +5,7 @@ description: Show the user's Rocket Lawyer attorney questions and phone consults
 
 # Track questions and consults
 
-Use this skill to show the user their own questions and consults. Legal Advice Sessions aren't covered by this skill.
+Use this skill to show the user their own questions and consults.
 
 ## Questions
 

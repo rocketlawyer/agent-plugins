@@ -7,8 +7,6 @@ description: Book, reschedule or cancel a live phone consult with a licensed Roc
 
 Use this skill to book a phone call with a Rocket Lawyer attorney, or to change a consult the user already booked. The attorney gives the guidance on the call: don't answer the legal question yourself.
 
-A Legal Advice Session is a separate service. Don't use `create_consult` for it.
-
 The user's explicit instructions take priority over this skill, for example on which time to pick. One step is never skipped: the user sees the full booking or change and says yes before it's made.
 
 ## Book a consult
@@ -38,7 +36,7 @@ A consult with status `created` is a draft that was never booked. Confirm its de
 
 ## Membership and checkout
 
-Call `check_entitlement` only with an ID a tool returned in this conversation: a `consultId` from `create_consult`, `get_all_consults` or `get_consult`, or a `questionId` from the `ask_an_attorney` not-entitled result, `get_all_questions` or `get_question`.
+Call `check_entitlement` only with a `consultId` a tool returned in this conversation: from `create_consult`, `get_all_consults` or `get_consult`.
 
 - `isEntitled` true: submit.
 - `freeEntitlementsAvailable` true: show `displayMessage`, which offers the free entitlements and asks, and wait for the user's yes. Only then call `claim_free_entitlements`. Claiming sends nothing: submit afterwards. If the user declines, or `freeEntitlementsAdded` is false, link `checkoutUrl` on the text "complete your purchase", and submit only after the user says checkout is done.
