@@ -1,0 +1,15 @@
+{
+  "name": "rocket-lawyer",
+  "description": "Rocket Lawyer plugins for AI assistants",
+  "owner": {
+    "name": "Rocket Lawyer",
+    "url": "https://www.rocketlawyer.com"
+  },
+  "plugins": [
+    {
+      "name": "rocket-lawyer",
+      "source": "./claude/rocket-lawyer",
+      "description": "Send a written legal question to a licensed Rocket Lawyer attorney, book, reschedule or cancel a live phone consult, and track your questions and consults."
+    }
+  ]
+}
