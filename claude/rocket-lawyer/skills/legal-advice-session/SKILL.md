@@ -14,17 +14,17 @@ The user's explicit instructions take priority over this skill. One step is neve
 ## Check availability
 
 1. Get the US state the legal matter is in (two-letter code, for example `CA`). Ask if the user hasn't said it. Don't guess it.
-2. Get the practice area. If the user names one, pass it as given. Otherwise call `get_practice_areas` and offer up to 5 likely ones.
+2. Get the practice area: one of the values `get_practice_areas` returns. If more than one could fit, offer up to 5 likely ones and let the user pick.
 3. Call `get_legal_advice_session_availability` with `state` and `practiceArea`.
    - If `options` is empty, no session is available for that matter. Pass on `displayMessage` and offer a phone consult (consult-attorney skill) or a written question (ask-attorney skill).
-   - Otherwise show the session lengths in `options` and let the user pick one. Keep its `kind` exactly as returned, and keep the same `state` and `practiceArea` for the request.
+   - Otherwise show the session lengths in `options` and let the user pick one. Pass its `duration` (30 or 60) exactly as returned, with the same `state` and `practiceArea`, when creating the request.
 
 ## Collect the details
 
 1. Write the legal matter as the user would: 2 to 3 sentences in the first person ("I", "my"), at most 600 characters, as `context`.
 2. Get the user's full name and mailing address: `street`, `city` and `addressState`. `addressState` is the state of the mailing address, which can differ from the state of the legal matter. Ask for each one the user hasn't given.
 3. Ask for the US phone number for the call (10 digits). Don't guess it.
-4. Ask whether other people or organizations are involved. Add one to `otherParties` only when the user gives it: `name`, `type` (`person` or `organization`), `relationship` (`party` for someone on the user's side, `adverse` for someone on the other side) and `addressState`, plus `street`, `city`, `phone` and `email` only when the user gives them. Ask for an `addressState` the user hasn't given; don't guess it. At most 9. Their details are shared with the attorney.
+4. Ask whether other people or organizations are involved. Add one to `otherParties` only when the user gives it: `name`, `type` (`Individual` or `Organization`), `relationship` (`Your side` or `Other side`) and `addressState`, plus `street`, `city`, `phone` and `email` only when the user gives them. Ask for an `addressState` the user hasn't given; don't guess it. At most 9. Their details are shared with the attorney.
 5. Ask whether the user wants the attorney to see a document. If so, call `prepare_document_upload`, give `uploadUrl` as a link, and wait until the user says the upload is done. Pass its `uploadId` when creating the request. Files attached in the chat don't reach the attorney.
 6. Leave out government ID numbers, payment card numbers and passwords.
 
