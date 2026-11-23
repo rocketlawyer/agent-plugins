@@ -1,6 +1,6 @@
 # Rocket Lawyer plugin for Claude
 
-Send a written legal question to a licensed Rocket Lawyer attorney and ask follow-ups on the answer. Book, reschedule or cancel a live phone consult with an attorney. Track your questions and consults, read the attorney's answers, and see the summary after a completed consult.
+Send a written legal question to a licensed Rocket Lawyer attorney and ask follow-ups on the answer. Book, reschedule or cancel a live phone consult with an attorney. Request a paid Legal Advice Session with an attorney where one is available, and check its status. Track your questions and consults, read the attorney's answers, and see the summary after a completed consult.
 
 ## Requirements
 
@@ -11,7 +11,7 @@ Send a written legal question to a licensed Rocket Lawyer attorney and ask follo
 ## What's included
 
 - The Rocket Lawyer connector at `https://api.rocketlawyer.com/mcp-du/mcp`. It is the same as the Rocket Lawyer connector in the directory, so you see one set of tools.
-- Three skills: `ask-attorney`, `consult-attorney` and `track-legal-requests`.
+- Four skills: `ask-attorney`, `consult-attorney`, `legal-advice-session` and `track-legal-requests`.
 
 ## Data sent and fetched
 

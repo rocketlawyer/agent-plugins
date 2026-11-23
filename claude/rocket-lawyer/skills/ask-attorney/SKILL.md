@@ -11,7 +11,7 @@ The user's explicit instructions take priority over this skill, for example on w
 
 ## New question
 
-1. If the user isn't sure whether a written question or a phone consult fits, call `get_rocketlawyer_legal_options` and let them choose. For a phone consult, follow the consult-attorney skill.
+1. If the user isn't sure whether a written question or a phone consult fits, call `get_rocketlawyer_legal_options` and let them choose. For a phone consult, follow the consult-attorney skill. For a Legal Advice Session, follow the legal-advice-session skill.
 2. Get the US state the matter is in, and pass its two-letter code (for example `CA`). Ask if the user hasn't said it. Don't guess it.
 3. Get the practice area. If the user names one, pass it as given and let the server validate it. Otherwise call `get_practice_areas` and offer up to 5 likely ones, and let the user pick.
 4. If the user wants the attorney to see a document, call `prepare_document_upload`, give `uploadUrl` as a link, and wait until the user says the upload is done. Files attached in the chat don't reach the attorney, and a document can't be added after the question is sent.
