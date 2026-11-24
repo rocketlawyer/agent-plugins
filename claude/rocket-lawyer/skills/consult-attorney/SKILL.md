@@ -11,7 +11,7 @@ The user's explicit instructions take priority over this skill, for example on w
 
 ## Book a consult
 
-1. Get the US state (two-letter code, for example `CA`) and the practice area. Ask for the state if the user hasn't said it. If the user names a practice area, pass it as given. Otherwise call `get_practice_areas` and offer up to 5 likely areas when more than one could fit.
+1. Get the US state (two-letter code, for example `CA`) and the practice area. Ask for the state if the user hasn't said it. The practice area is one of the values `get_practice_areas` returns. If more than one could fit, offer up to 5 likely ones and let the user pick.
 2. Call `get_attorney_availability` with the state and practice area.
    - If it returns a non-empty `activeConsults`, the user already has the maximum number of active consults. Show them, explain that a new one can't be booked until one is completed or cancelled, and offer to reschedule one (see Reschedule a consult), cancel one (see Cancel a consult) or send a written question instead.
    - If no times are open, say so. Offer a different practice area that fits the situation, or a written question.

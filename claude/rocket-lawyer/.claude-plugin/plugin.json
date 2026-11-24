@@ -2,7 +2,7 @@
   "name": "rocket-lawyer",
   "displayName": "Rocket Lawyer",
   "version": "1.0.0",
-  "description": "Send a written legal question to a licensed Rocket Lawyer attorney, book, reschedule or cancel a live phone consult, and track your questions and consults.",
+  "description": "Send a written legal question to a licensed Rocket Lawyer attorney, book, reschedule or cancel a live phone consult, request a Legal Advice Session, and track your questions and consults.",
   "author": { "name": "Rocket Lawyer", "url": "https://www.rocketlawyer.com" },
   "homepage": "https://www.rocketlawyer.com",
   "license": "PROPRIETARY",
